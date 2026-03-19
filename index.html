@@ -34,7 +34,10 @@
       --transition: 0.3s ease;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
 
     body {
       font-family: var(--font-body);
@@ -44,6 +47,7 @@
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      touch-action: manipulation;
     }
 
     img { max-width: 100%; height: auto; display: block; }
@@ -218,22 +222,53 @@
       .hero__bg { animation: none !important; }
     }
 
+    /* ===== MOBILE PERFORMANCE ===== */
+    @media (max-width: 767px) {
+      * { -webkit-tap-highlight-color: transparent; }
+      .animate {
+        transform: translateY(15px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+      .animate-delay-1 { transition-delay: 0.08s; }
+      .animate-delay-2 { transition-delay: 0.16s; }
+      .animate-delay-3 { transition-delay: 0.24s; }
+      .animate-delay-4 { transition-delay: 0.32s; }
+      [data-parallax] { transform: none !important; will-change: auto !important; }
+      .mobile-menu__blob { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .scroll-progress { will-change: width; }
+      .nav {
+        will-change: auto;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(250, 248, 245, 0.99);
+      }
+      .btn:hover, .btn--primary:hover, .btn--ghost:hover, .btn--outline:hover, .btn--light:hover, .btn--fresha:hover {
+        transform: none;
+      }
+    }
+
     /* ===== NAVIGATION ===== */
     .nav {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 1000;
+      z-index: 1008;
       padding: 1.2rem 0;
       background: rgba(250, 248, 245, 0.97);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      transition: box-shadow var(--transition), padding var(--transition);
+      transition: box-shadow var(--transition), padding var(--transition), background 0.4s ease;
     }
     .nav.scrolled {
       box-shadow: 0 1px 20px rgba(0,0,0,0.06);
       padding: 0.8rem 0;
+    }
+    .nav.menu-open {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
     }
 
     .nav__inner {
@@ -310,89 +345,311 @@
       flex-direction: column;
       gap: 5px;
       padding: 5px;
-      z-index: 1001;
+      z-index: 1010;
+      position: relative;
     }
     .nav__hamburger span {
       display: block;
       width: 24px;
       height: 1.5px;
       background: var(--cacao);
-      transition: all var(--transition);
+      transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      transform-origin: center;
     }
     .nav__hamburger.active span { background: var(--cacao); }
     .nav__hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
-    .nav__hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav__hamburger.active span:nth-child(2) { transform: scaleX(0); opacity: 0; }
     .nav__hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
 
-    /* Mobile Menu */
+    /* ===== FULLSCREEN GLASSMORPHISM MOBILE MENU ===== */
     .mobile-menu {
       position: fixed;
       top: 0;
-      right: -100%;
-      width: 80vw;
-      max-width: 360px;
+      left: 0;
+      width: 100vw;
       height: 100vh;
       height: 100dvh;
-      background: var(--pearl);
-      z-index: 999;
-      transition: right 0.4s ease;
+      background: rgba(250, 248, 245, 0.8);
+      backdrop-filter: blur(30px) saturate(1.4);
+      -webkit-backdrop-filter: blur(30px) saturate(1.4);
+      z-index: 1005;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 3rem;
+      align-items: center;
+      padding: 5rem 2rem 3rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), visibility 0.5s;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
-    .mobile-menu.open { right: 0; }
-    .mobile-menu a {
-      display: block;
+    .mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Morphing glass blobs */
+    .mobile-menu__blob {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(182, 169, 160, 0.18);
+      backdrop-filter: blur(60px);
+      -webkit-backdrop-filter: blur(60px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .mobile-menu__blob--1 {
+      width: 280px;
+      height: 280px;
+      top: -60px;
+      left: -80px;
+      border-radius: 50% 40% 60% 50%;
+      animation: blobMorph1 8s ease-in-out infinite;
+    }
+    .mobile-menu__blob--2 {
+      width: 220px;
+      height: 220px;
+      bottom: -40px;
+      right: -50px;
+      border-radius: 40% 60% 50% 50%;
+      animation: blobMorph2 10s ease-in-out infinite;
+    }
+    .mobile-menu__blob--3 {
+      width: 150px;
+      height: 150px;
+      top: 45%;
+      left: 55%;
+      border-radius: 50%;
+      animation: blobMorph3 12s ease-in-out infinite;
+    }
+
+    @keyframes blobMorph1 {
+      0%, 100% { border-radius: 50% 40% 60% 50%; transform: translate(0, 0) scale(1); }
+      25% { border-radius: 40% 60% 50% 50%; transform: translate(20px, 15px) scale(1.05); }
+      50% { border-radius: 60% 50% 40% 60%; transform: translate(-10px, 25px) scale(0.95); }
+      75% { border-radius: 50% 50% 60% 40%; transform: translate(15px, -10px) scale(1.02); }
+    }
+    @keyframes blobMorph2 {
+      0%, 100% { border-radius: 40% 60% 50% 50%; transform: translate(0, 0) scale(1); }
+      33% { border-radius: 60% 40% 60% 40%; transform: translate(-15px, -20px) scale(1.08); }
+      66% { border-radius: 50% 50% 40% 60%; transform: translate(20px, 10px) scale(0.92); }
+    }
+    @keyframes blobMorph3 {
+      0%, 100% { border-radius: 50%; transform: translate(0, 0) scale(1); }
+      50% { border-radius: 40% 60% 50% 50%; transform: translate(-25px, 20px) scale(1.1); }
+    }
+
+    /* Logo in menu */
+    .mobile-menu__logo {
       font-family: var(--font-display);
-      font-size: 1.1rem;
       font-weight: 300;
-      letter-spacing: 3px;
+      font-size: 2.5rem;
+      letter-spacing: 10px;
       text-transform: uppercase;
       color: var(--cacao);
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--linen);
-      transition: color var(--transition), opacity 0.4s ease, transform 0.4s ease;
+      margin-bottom: 0.25rem;
       opacity: 0;
-      transform: translateX(20px);
+      transform: translateY(-20px) scale(0.9);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      position: relative;
+      z-index: 2;
     }
-    .mobile-menu.open a {
+    .mobile-menu__logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.55rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      font-weight: 300;
+      color: var(--beige);
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.5s ease 0.05s, transform 0.5s ease 0.05s;
+      display: block;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .mobile-menu.open .mobile-menu__logo {
       opacity: 1;
-      transform: translateX(0);
+      transform: translateY(0) scale(1);
+      transition-delay: 0.15s;
     }
-    .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
-    .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
-    .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
-    .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
-    .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
-    .mobile-menu.open .mobile-menu__book { transition-delay: 0.3s; }
-    .mobile-menu a:hover { color: var(--beige); }
+    .mobile-menu.open .mobile-menu__logo-sub {
+      opacity: 0.7;
+      transform: translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    /* Decorative line */
+    .mobile-menu__line {
+      width: 40px;
+      height: 1px;
+      background: var(--cacao);
+      opacity: 0;
+      transform: scaleX(0);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+    .mobile-menu.open .mobile-menu__line {
+      opacity: 0.5;
+      transform: scaleX(1);
+      transition-delay: 0.25s;
+    }
+
+    /* Glass card for nav links */
+    .mobile-menu__nav {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 20px;
+      padding: 0.75rem 1.5rem;
+      box-shadow: 0 8px 32px rgba(57, 47, 35, 0.06);
+    }
+    .mobile-menu__nav a {
+      display: block;
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      padding: 0.85rem 0;
+      position: relative;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.4s ease, transform 0.4s ease, color 0.3s ease, background 0.3s ease;
+      border-radius: 10px;
+    }
+    .mobile-menu__nav a:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 15%;
+      width: 70%;
+      height: 1px;
+      background: rgba(57, 47, 35, 0.06);
+    }
+    .mobile-menu__nav a:hover,
+    .mobile-menu__nav a:active {
+      color: var(--leather);
+      background: rgba(57, 47, 35, 0.04);
+    }
+
+    .mobile-menu.open .mobile-menu__nav a {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(1) { transition-delay: 0.2s; }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(2) { transition-delay: 0.26s; }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(3) { transition-delay: 0.32s; }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(4) { transition-delay: 0.38s; }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(5) { transition-delay: 0.44s; }
+    .mobile-menu.open .mobile-menu__nav a:nth-child(6) { transition-delay: 0.5s; }
+
+    /* Book button - glassmorphism pill */
     .mobile-menu__book {
       margin-top: 2rem;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
       font-family: var(--font-display);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 500;
-      letter-spacing: 2px;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      padding: 1rem 2rem;
+      padding: 1rem 2.5rem;
       background: var(--cacao);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       color: var(--pearl);
+      border: 1px solid var(--cacao);
+      border-radius: 50px;
       text-align: center;
-      transition: background var(--transition);
-    }
-    .mobile-menu__book:hover { background: var(--leather); }
-    .mobile-overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.4);
-      z-index: 998;
       opacity: 0;
-      pointer-events: none;
-      transition: opacity var(--transition);
+      transform: translateY(15px);
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 2;
     }
-    .mobile-overlay.active { opacity: 1; pointer-events: auto; }
+    .mobile-menu__book:hover,
+    .mobile-menu__book:active {
+      background: var(--leather);
+      border-color: var(--leather);
+      box-shadow: 0 6px 25px rgba(57, 47, 35, 0.25);
+    }
+    .mobile-menu.open .mobile-menu__book {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.55s;
+    }
+    .mobile-menu__book-dot {
+      width: 6px;
+      height: 6px;
+      background: #4CAF50;
+      border-radius: 50%;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    /* Social in menu */
+    .mobile-menu__social {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      position: relative;
+      z-index: 2;
+    }
+    .mobile-menu.open .mobile-menu__social {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.65s;
+    }
+    .mobile-menu__social a {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: var(--cacao);
+      transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .mobile-menu__social a:hover,
+    .mobile-menu__social a:active {
+      color: var(--leather);
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 15px rgba(57, 47, 35, 0.08);
+    }
+    .mobile-menu__social svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+    .mobile-menu__social .tiktok-icon { fill: currentColor; stroke: none; }
+
+    /* Overlay not needed - fullscreen */
+    .mobile-overlay { display: none; }
 
     /* ===== PRELOADER ===== */
     .preloader {
@@ -1621,13 +1878,41 @@
   <!-- Mobile Menu -->
   <div class="mobile-overlay" aria-hidden="true"></div>
   <div class="mobile-menu" role="dialog" aria-label="Mobile navigation menu">
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#faq">FAQ</a>
-    <a href="#contact">Contact</a>
-    <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="mobile-menu__book" target="_blank" rel="noopener">Book Now</a>
+    <!-- Morphing blobs -->
+    <div class="mobile-menu__blob mobile-menu__blob--1"></div>
+    <div class="mobile-menu__blob mobile-menu__blob--2"></div>
+    <div class="mobile-menu__blob mobile-menu__blob--3"></div>
+
+    <!-- Logo -->
+    <div class="mobile-menu__logo">MAIÈ</div>
+    <span class="mobile-menu__logo-sub">Aesthetic Salon</span>
+    <div class="mobile-menu__line"></div>
+
+    <!-- Nav -->
+    <nav class="mobile-menu__nav">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Book CTA -->
+    <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="mobile-menu__book" target="_blank" rel="noopener">
+      <span class="mobile-menu__book-dot"></span>
+      Book Now
+    </a>
+
+    <!-- Social -->
+    <div class="mobile-menu__social">
+      <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+      </a>
+      <a href="https://tiktok.com/@maiesalon" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24" class="tiktok-icon"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+      </a>
+    </div>
   </div>
 
   <!-- ===== HERO — FULLSCREEN PHOTO ===== -->
@@ -2185,6 +2470,7 @@
       const floatingCta = document.getElementById('floatingCta');
       const heroSection = document.getElementById('home');
 
+      let scrollTicking = false;
       function handleScroll() {
         nav.classList.toggle('scrolled', window.scrollY > 60);
 
@@ -2197,27 +2483,31 @@
           const heroBottom = heroSection.getBoundingClientRect().bottom;
           floatingCta.classList.toggle('visible', heroBottom < 0);
         }
+        scrollTicking = false;
       }
 
-      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(handleScroll);
+        }
+      }, { passive: true });
       handleScroll();
 
       // --- Mobile Menu ---
       const hamburger = document.querySelector('.nav__hamburger');
       const mobileMenu = document.querySelector('.mobile-menu');
-      const overlay = document.querySelector('.mobile-overlay');
       const mobileLinks = mobileMenu.querySelectorAll('a');
 
       function toggleMenu() {
         const isOpen = mobileMenu.classList.toggle('open');
-        overlay.classList.toggle('active', isOpen);
         hamburger.classList.toggle('active', isOpen);
+        nav.classList.toggle('menu-open', isOpen);
         hamburger.setAttribute('aria-expanded', isOpen);
         document.body.style.overflow = isOpen ? 'hidden' : '';
       }
 
       hamburger.addEventListener('click', toggleMenu);
-      overlay.addEventListener('click', toggleMenu);
       mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
           if (mobileMenu.classList.contains('open')) toggleMenu();
@@ -2286,18 +2576,28 @@
         });
       }
 
-      // --- Parallax ---
+      // --- Parallax (disabled on mobile for performance) ---
+      const isMobile = window.matchMedia('(max-width: 767px)').matches;
       const parallaxEls = document.querySelectorAll('[data-parallax]');
-      function handleParallax() {
-        parallaxEls.forEach(el => {
-          const speed = parseFloat(el.dataset.parallax) || 0.3;
-          const rect = el.getBoundingClientRect();
-          const offset = (rect.top - window.innerHeight) * speed;
-          el.style.transform = 'translateY(' + offset + 'px)';
-        });
+      if (!isMobile && parallaxEls.length) {
+        let parallaxTicking = false;
+        function handleParallax() {
+          parallaxEls.forEach(el => {
+            const speed = parseFloat(el.dataset.parallax) || 0.3;
+            const rect = el.getBoundingClientRect();
+            const offset = (rect.top - window.innerHeight) * speed;
+            el.style.transform = 'translateY(' + offset + 'px)';
+          });
+          parallaxTicking = false;
+        }
+        window.addEventListener('scroll', () => {
+          if (!parallaxTicking) {
+            parallaxTicking = true;
+            requestAnimationFrame(handleParallax);
+          }
+        }, { passive: true });
+        handleParallax();
       }
-      window.addEventListener('scroll', handleParallax, { passive: true });
-      handleParallax();
 
       // --- Intersection Observer Animations ---
       const animateEls = document.querySelectorAll('.animate');
@@ -2309,8 +2609,8 @@
           }
         });
       }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -40px 0px'
+        threshold: isMobile ? 0.05 : 0.1,
+        rootMargin: isMobile ? '0px 0px 0px 0px' : '0px 0px -40px 0px'
       });
       animateEls.forEach(el => observer.observe(el));
 
