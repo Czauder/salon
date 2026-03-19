@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find c:UsersAdminDesktopsalon -type f -name *.md)",
+      "Bash(cp \"IMG_9916 3.JPG\" hero.jpg)",
+      "Bash(cp \"IMG_9896.JPG\" about.jpg)",
+      "Bash(cp \"E899C752-3A26-4B89-AE63-821E86C53A1E 2.jpg\" owner.jpg)",
+      "Bash(cp \"74CDD5E2-94B4-4571-8062-D31F0E742C34 3.JPG\" gallery-1.jpg)",
+      "Bash(cp \"44058006-F134-4C3A-94CD-8A567C00CDFF.JPG\" gallery-2.jpg)",
+      "Bash(start \"\" \"c:/Users/Admin/Desktop/salon/index.html\")",
+      "Bash(python -m http.server 3000)",
+      "Bash(start \"\" \"http://localhost:3000\")",
+      "Bash(npx --version)",
+      "Bash(npx http-server:*)",
+      "Bash(npx serve:*)",
+      "Bash(start \"\" \"http://localhost:3001\")",
+      "WebSearch",
+      "Bash(python -m http.server 3001)",
+      "Bash(curl -s \"https://api.unsplash.com/search/photos?query=beige+marble+texture+abstract&per_page=5&orientation=landscape\" -H \"Accept-Version: v1\" -H \"Authorization: Client-ID\")",
+      "Bash(curl -s \"https://unsplash.com/s/photos/beige-marble-texture\" -H \"User-Agent: Mozilla/5.0\")",
+      "Bash(curl -s \"https://unsplash.com/s/photos/cream-silk-texture-abstract\" -H \"User-Agent: Mozilla/5.0\")",
+      "Bash(curl -s \"https://unsplash.com/s/photos/neutral-abstract-minimal-beige\" -H \"User-Agent: Mozilla/5.0\")",
+      "Bash(curl -s \"https://unsplash.com/s/photos/botanical-minimal-beige\" -H \"User-Agent: Mozilla/5.0\")",
+      "WebFetch(domain:unsplash.com)",
+      "WebFetch(domain:images.unsplash.com)",
+      "Bash(grep -E '\\\\.\\(jpg|png|jpeg|JPG|PNG\\)$')",
+      "Bash(python -c \"from PIL import Image; print\\(''PIL available''\\)\")",
+      "Bash(python3 -c \"from PIL import Image; print\\(''PIL available''\\)\")",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

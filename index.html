@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAIÈ Aesthetic Salon Johannesburg — Science-Backed Facials &amp; Skin Treatments</title>
+  <meta name="description" content="MAIÈ is a bespoke aesthetic salon in Roodepoort, Johannesburg offering science-backed facials, chemical peels &amp; microneedling. Book your MAIÈ Facial on Fresha today.">
+  <meta name="keywords" content="facial Johannesburg, microneedling Roodepoort, chemical peel Johannesburg, aesthetic salon Roodepoort, bespoke facial treatments, MAIÈ salon, skin treatments Weltevredenpark">
+  <meta property="og:title" content="MAIÈ Aesthetic Salon — Science-Backed Skin Health">
+  <meta property="og:description" content="Bespoke facial treatments, chemical peels &amp; microneedling in Johannesburg. Phyto-ceutical skincare backed by science.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero.jpg">
+  <link rel="icon" type="image/png" href="assets/M.png">
+  <link rel="apple-touch-icon" href="assets/M.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pearl: #FAF8F5;
+      --beige: #B6A9A0;
+      --cacao: #392F23;
+      --linen: #DFD7CF;
+      --leather: #262626;
+      --white: #FFFFFF;
+      --sand: #EDE8E2;
+      --font-display: 'Oswald', 'Bank Gothic', sans-serif;
+      --font-body: 'Montserrat', sans-serif;
+      --font-accent: 'Dancing Script', cursive;
+      --container: 1200px;
+      --transition: 0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--cacao);
+      background: var(--pearl);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ===== SCROLL PROGRESS BAR ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background: var(--beige);
+      width: 0%;
+      z-index: 1002;
+    }
+
+    /* ===== TYPOGRAPHY ===== */
+    .section-label {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.65);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.75rem, 5vw, 2.75rem);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--leather);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-heading--light { color: var(--pearl); }
+
+    .script-heading {
+      font-family: var(--font-accent);
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 400;
+      color: var(--cacao);
+      line-height: 1.3;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      border: 1px solid transparent;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn:active { transform: scale(0.96); }
+
+    /* Shine sweep on hover */
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn:hover::before { left: 100%; }
+
+    .btn--primary {
+      background: var(--cacao);
+      color: var(--pearl);
+      border-color: var(--cacao);
+      box-shadow: 0 4px 15px rgba(57, 47, 35, 0.2);
+    }
+    .btn--primary:hover {
+      background: var(--leather);
+      border-color: var(--leather);
+      box-shadow: 0 6px 25px rgba(57, 47, 35, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn--ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.5);
+      backdrop-filter: blur(4px);
+    }
+    .btn--ghost:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--cacao);
+      border: 1px solid var(--beige);
+    }
+    .btn--outline:hover {
+      background: var(--cacao);
+      color: var(--pearl);
+      border-color: var(--cacao);
+      box-shadow: 0 4px 15px rgba(57, 47, 35, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .btn--light {
+      background: var(--pearl);
+      color: var(--cacao);
+      border-color: var(--pearl);
+    }
+    .btn--light:hover {
+      background: var(--white);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    .btn--fresha {
+      background: var(--pearl);
+      color: var(--cacao);
+      border-color: var(--beige);
+    }
+    .btn--fresha:hover {
+      background: var(--white);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .animate {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .animate-delay-1 { transition-delay: 0.15s; }
+    .animate-delay-2 { transition-delay: 0.3s; }
+    .animate-delay-3 { transition-delay: 0.45s; }
+    .animate-delay-4 { transition-delay: 0.6s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate { opacity: 1; transform: none; transition: none; }
+      .hero__word { clip-path: none !important; animation: none !important; }
+      .hero__subtitle, .hero__buttons, .hero__label { clip-path: none !important; animation: none !important; opacity: 1 !important; }
+      .marquee__track { animation: none !important; }
+      .hero__bg { animation: none !important; }
+    }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 1.2rem 0;
+      background: rgba(250, 248, 245, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow var(--transition), padding var(--transition);
+    }
+    .nav.scrolled {
+      box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+      padding: 0.8rem 0;
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav__logo {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      line-height: 1;
+    }
+    .nav__logo span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.5rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      font-weight: 300;
+      opacity: 0.5;
+      margin-top: 2px;
+    }
+
+    .nav__links {
+      display: none;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .nav__links a {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--beige);
+      transition: width var(--transition);
+    }
+    .nav__links a:hover::after { width: 100%; }
+
+    .nav__book {
+      display: none;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      background: var(--cacao);
+      color: var(--pearl);
+      border-radius: 50px;
+      transition: all var(--transition);
+    }
+    .nav__book:hover { background: var(--leather); box-shadow: 0 4px 12px rgba(57,47,35,0.2); }
+
+    /* Hamburger */
+    .nav__hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 5px;
+      z-index: 1001;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cacao);
+      transition: all var(--transition);
+    }
+    .nav__hamburger.active span { background: var(--cacao); }
+    .nav__hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 5px); }
+    .nav__hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav__hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -5px); }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80vw;
+      max-width: 360px;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--pearl);
+      z-index: 999;
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 3rem;
+    }
+    .mobile-menu.open { right: 0; }
+    .mobile-menu a {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--linen);
+      transition: color var(--transition), opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .mobile-menu.open a {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+    .mobile-menu.open a:nth-child(2) { transition-delay: 0.1s; }
+    .mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+    .mobile-menu.open a:nth-child(4) { transition-delay: 0.2s; }
+    .mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+    .mobile-menu.open .mobile-menu__book { transition-delay: 0.3s; }
+    .mobile-menu a:hover { color: var(--beige); }
+    .mobile-menu__book {
+      margin-top: 2rem;
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: var(--cacao);
+      color: var(--pearl);
+      text-align: center;
+      transition: background var(--transition);
+    }
+    .mobile-menu__book:hover { background: var(--leather); }
+    .mobile-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.4);
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .mobile-overlay.active { opacity: 1; pointer-events: auto; }
+
+    /* ===== PRELOADER ===== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--pearl);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader__logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      animation: preloaderPulse 1.5s ease-in-out infinite;
+    }
+    .preloader__bar {
+      width: 60px;
+      height: 1.5px;
+      background: var(--linen);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .preloader__bar-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--beige);
+      animation: preloaderSlide 1.2s ease-in-out infinite;
+      transform-origin: left;
+    }
+    @keyframes preloaderPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    @keyframes preloaderSlide {
+      0% { transform: scaleX(0) translateX(0); }
+      50% { transform: scaleX(1) translateX(0); }
+      100% { transform: scaleX(0) translateX(100%); transform-origin: right; }
+    }
+
+    /* ===== CUSTOM CURSOR ===== */
+    .cursor { display: none; }
+    @media (pointer: fine) {
+      .cursor {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 20px;
+        height: 20px;
+        border: 1.5px solid var(--beige);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+        transform: translate(-50%, -50%);
+        mix-blend-mode: difference;
+        opacity: 0;
+      }
+      .cursor.visible { opacity: 1; }
+      .cursor.hover {
+        width: 45px;
+        height: 45px;
+        border-color: var(--cacao);
+        background: rgba(182, 169, 160, 0.15);
+      }
+    }
+
+    /* ===== GRAIN OVERLAY UTILITY ===== */
+    .grain-overlay { position: relative; }
+    .grain-overlay::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ===== HERO — 50/50 SPLIT ===== */
+    .hero {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+    }
+    .hero__split {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+    }
+
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(7rem, 12vw, 9rem) clamp(2rem, 5vw, 5rem) clamp(4rem, 8vw, 6rem);
+      background: var(--pearl);
+      position: relative;
+      z-index: 2;
+      min-height: 60vh;
+    }
+
+    .hero__media {
+      position: relative;
+      overflow: hidden;
+      min-height: 40vh;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('assets/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero__bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(57, 47, 35, 0.08) 0%,
+        rgba(57, 47, 35, 0.15) 100%
+      );
+      pointer-events: none;
+    }
+    .hero__bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 1.8s;
+    }
+    .hero__scroll-text {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.4);
+    }
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(57, 47, 35, 0.3), transparent);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 0.5; }
+      50% { transform: scaleY(0.5); opacity: 1; }
+    }
+
+    .hero__label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.65);
+      margin-bottom: 1.5rem;
+      clip-path: inset(100% 0 0 0);
+      animation: revealUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: 0.2s;
+    }
+
+    .hero__word {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      letter-spacing: clamp(4px, 1.2vw, 12px);
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--leather);
+      clip-path: inset(100% 0 0 0);
+      animation: revealUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    }
+    .hero__word:nth-child(1) { animation-delay: 0.4s; }
+    .hero__word:nth-child(2) { animation-delay: 0.6s; }
+
+    .hero__word--accent {
+      font-family: var(--font-accent);
+      text-transform: none;
+      font-size: clamp(2.2rem, 7vw, 4rem);
+      color: var(--cacao);
+      opacity: 0.85;
+      letter-spacing: 0;
+    }
+
+    @keyframes revealUp {
+      from { clip-path: inset(100% 0 0 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.85rem, 1.5vw, 1rem);
+      font-weight: 300;
+      letter-spacing: 2px;
+      color: rgba(57, 47, 35, 0.7);
+      margin: 1.5rem 0 2.5rem;
+      clip-path: inset(100% 0 0 0);
+      animation: revealUp 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      animation-delay: 1s;
+    }
+
+    .hero__buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards;
+      animation-delay: 1.3s;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== TRUST BAR ===== */
+    .trust-bar {
+      background: var(--cacao);
+      padding: 1.25rem 1.5rem;
+      overflow: hidden;
+    }
+    .trust-bar__items {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .trust-bar__item {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pearl);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+    .trust-bar__dot {
+      width: 3px;
+      height: 3px;
+      background: var(--beige);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===== MARQUEE ===== */
+    .marquee {
+      overflow: hidden;
+      background: var(--sand);
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--linen);
+    }
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 35s linear infinite;
+    }
+    .marquee__content {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: clamp(0.75rem, 1.2vw, 0.9rem);
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.5);
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ===== ABOUT — ASYMMETRIC ===== */
+    .about {
+      padding: 6rem 0;
+      background: var(--white);
+      overflow: hidden;
+    }
+    .about__grid {
+      display: grid;
+      gap: 3rem;
+    }
+    .about__image {
+      position: relative;
+      max-width: 420px;
+    }
+    .about__image img {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      object-fit: cover;
+      border-radius: 200px 200px 20px 20px;
+    }
+    .about__text p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--cacao);
+      margin-bottom: 2.5rem;
+    }
+    .about__features {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .about__feature {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 400;
+      color: var(--cacao);
+    }
+    .about__feature-icon {
+      color: var(--beige);
+      font-size: 0.6rem;
+    }
+
+    /* ===== AESTHETICIAN — OVERLAPPING ===== */
+    .aesthetician {
+      padding: 6rem 0;
+      background: var(--sand);
+    }
+    .aesthetician__grid {
+      display: grid;
+      gap: 3rem;
+      align-items: center;
+    }
+    .aesthetician__image {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .aesthetician__image img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .aesthetician__text .script-heading { margin-bottom: 1.5rem; }
+    .aesthetician__text p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    /* ===== SERVICES ===== */
+    .services {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+    .services__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 2.5rem;
+      border-bottom: 1px solid var(--linen);
+    }
+    .tab-btn {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.6);
+      padding: 1rem 1.5rem;
+      position: relative;
+      transition: color var(--transition);
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0;
+      width: 100%; height: 2px;
+      background: var(--cacao);
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+    .tab-btn.active { color: var(--cacao); }
+    .tab-btn.active::after { transform: scaleX(1); }
+    .tab-btn:hover { color: var(--cacao); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 1.5rem; }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--linen);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.4s ease, transform 0.4s ease, border-color 0.4s ease;
+    }
+    .service-card:hover {
+      box-shadow: 0 12px 40px rgba(57, 47, 35, 0.12);
+      transform: translateY(-4px) scale(1.01);
+      border-color: var(--beige);
+    }
+
+    .service-card__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+    .service-card__name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .service-card__price {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: rgba(57, 47, 35, 0.65);
+      letter-spacing: 1px;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+    .service-card__desc {
+      font-size: 0.85rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(57, 47, 35, 0.75);
+    }
+    /* Hover book button */
+    .service-card__book {
+      display: block;
+      margin-top: 1rem;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.4s ease, opacity 0.3s ease;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--beige);
+    }
+    .service-card__book:hover { color: var(--cacao); }
+    .service-card:hover .service-card__book {
+      max-height: 60px;
+      opacity: 1;
+    }
+
+    /* Signature card */
+    .service-card--signature {
+      background: var(--cacao);
+      color: var(--pearl);
+      border-color: var(--cacao);
+    }
+    .service-card--signature .service-card__name { color: var(--pearl); }
+    .service-card--signature .service-card__price { color: var(--beige); }
+    .service-card--signature .service-card__desc { color: rgba(250, 248, 245, 0.75); }
+    .service-card--signature .service-card__book { color: var(--pearl); opacity: 0.7; }
+    .service-card--signature .service-card__book:hover { opacity: 1; }
+    .service-card--signature::after {
+      content: 'SIGNATURE';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--beige);
+      opacity: 0.6;
+    }
+    .service-card--signature:hover {
+      box-shadow: 0 16px 50px rgba(57, 47, 35, 0.35);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .services__cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .services__cta p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      margin-bottom: 1rem;
+      color: rgba(57, 47, 35, 0.7);
+    }
+    .services__cta-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ===== TESTIMONIALS — CARDS ===== */
+    .testimonials {
+      padding: 6rem 0;
+      background: var(--pearl);
+      border-top: 1px solid var(--linen);
+    }
+    .testimonials__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .testimonials__cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(57, 47, 35, 0.06);
+      transition: box-shadow 0.4s ease, transform 0.4s ease;
+      text-align: center;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 8px 35px rgba(57, 47, 35, 0.1);
+      transform: translateY(-3px);
+    }
+    .testimonial-card__quote {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      color: var(--linen);
+      line-height: 0.8;
+      margin-bottom: 0.5rem;
+      user-select: none;
+    }
+    .testimonial-card p {
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      font-weight: 300;
+      line-height: 1.9;
+      font-style: italic;
+      margin-bottom: 1.25rem;
+      color: var(--cacao);
+    }
+    .testimonial-card cite {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(57, 47, 35, 0.55);
+      font-style: normal;
+    }
+
+    /* ===== FAQ ===== */
+    .faq {
+      padding: 6rem 0;
+      background: var(--sand);
+    }
+    .faq__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .faq__list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item { border-bottom: 1px solid var(--linen); }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 0;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--cacao);
+      text-align: left;
+      gap: 1rem;
+      transition: color var(--transition);
+    }
+    .faq-question:hover { color: var(--beige); }
+    .faq-icon {
+      font-size: 1.25rem;
+      font-weight: 300;
+      transition: transform var(--transition);
+      flex-shrink: 0;
+      color: rgba(57, 47, 35, 0.6);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .faq-answer__inner {
+      padding: 0 0 1.5rem 0;
+      font-size: 0.9rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(57,47,35,0.75);
+    }
+
+    /* ===== INSTAGRAM ===== */
+    .instagram {
+      padding: 6rem 0;
+      background: var(--white);
+    }
+    .instagram__header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .instagram__handle {
+      font-family: var(--font-accent);
+      font-size: 1.5rem;
+      color: var(--cacao);
+      margin-top: 0.5rem;
+    }
+    .instagram__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .instagram__item {
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .instagram__item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .instagram__item:hover img { transform: scale(1.05); }
+    .instagram__item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(57, 47, 35, 0);
+      transition: background 0.3s ease;
+      pointer-events: none;
+    }
+    .instagram__item:hover::after { background: rgba(57, 47, 35, 0.15); }
+    .instagram__cta { text-align: center; }
+
+    /* ===== GALLERY ===== */
+    .gallery {
+      padding: 6rem 0;
+      background: var(--pearl);
+    }
+    .gallery__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .gallery__item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 1;
+    }
+    .gallery__item:first-child {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+    .gallery__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .gallery__item:hover img {
+      transform: scale(1.05);
+    }
+    .gallery__item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(57, 47, 35, 0);
+      transition: background 0.4s ease;
+      pointer-events: none;
+    }
+    .gallery__item:hover::after {
+      background: rgba(57, 47, 35, 0.1);
+    }
+
+    /* ===== RESULTS / STATS ===== */
+    .results {
+      padding: 4rem 0;
+      background: var(--cacao);
+      overflow: hidden;
+    }
+    .results__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .results__item {
+      padding: 1.5rem;
+    }
+    .results__number {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--pearl);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .results__label {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(250, 248, 245, 0.6);
+    }
+
+    /* ===== TAB ICONS ===== */
+    .tab-btn svg {
+      width: 16px;
+      height: 16px;
+      vertical-align: middle;
+      margin-right: 0.4rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ===== BUTTON MICROINTERACTIONS ===== */
+    .btn:active { transform: scale(0.95); }
+    .btn--primary:active {
+      transform: scale(0.95);
+      box-shadow: 0 2px 8px rgba(57, 47, 35, 0.3);
+    }
+    .floating-cta:active {
+      transform: scale(0.95) !important;
+    }
+    @keyframes ripple {
+      0% { transform: scale(0); opacity: 0.3; }
+      100% { transform: scale(4); opacity: 0; }
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      padding: 6rem 0;
+      background: var(--cacao);
+      color: var(--pearl);
+    }
+    .contact__header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .contact__grid {
+      display: grid;
+      gap: 3rem;
+    }
+    .contact__form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 1rem;
+      background: var(--leather);
+      border: 1px solid rgba(182, 169, 160, 0.3);
+      color: var(--pearl);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 300;
+      transition: border-color var(--transition);
+      outline: none;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(182, 169, 160, 0.6);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--beige);
+    }
+    .form-group select { color: rgba(182, 169, 160, 0.6); }
+    .form-group select.selected { color: var(--pearl); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+
+    .contact__info h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      color: var(--pearl);
+    }
+    .contact__info-item {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(250, 248, 245, 0.8);
+    }
+    .contact__info-item strong { font-weight: 500; color: var(--pearl); }
+    .contact__info-icon { color: var(--beige); flex-shrink: 0; margin-top: 2px; }
+    .contact__book { margin-top: 2rem; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 3rem 0;
+      background: var(--leather);
+      color: rgba(250, 248, 245, 0.7);
+    }
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+    .footer__logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--pearl);
+    }
+    .footer__links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer__links a {
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+    .footer__links a:hover { color: var(--pearl); }
+    .footer__social { display: flex; gap: 1.25rem; align-items: center; }
+    .footer__social a { transition: color var(--transition); }
+    .footer__social a:hover { color: var(--pearl); }
+    .footer__social svg {
+      width: 20px; height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+    }
+    .footer__info {
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      line-height: 1.8;
+    }
+    .footer__copy {
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+
+    /* ===== FLOATING CTA ===== */
+    .floating-cta {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--white);
+      color: var(--cacao);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      padding: 1rem 1.8rem;
+      z-index: 900;
+      border-radius: 50px;
+      border: 1.5px solid var(--cacao);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .floating-cta.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+      animation: floatPulse 3s ease-in-out infinite;
+    }
+    .floating-cta:hover {
+      background: var(--cacao);
+      color: var(--pearl);
+      box-shadow: 0 12px 40px rgba(57, 47, 35, 0.3);
+      animation: none;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .floating-cta__dot {
+      width: 8px;
+      height: 8px;
+      background: #4CAF50;
+      border-radius: 50%;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1); }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.7); }
+    }
+
+    /* ===== RESPONSIVE — TABLET (768px+) ===== */
+    @media (min-width: 768px) {
+      .hero__split {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero__content {
+        min-height: auto;
+      }
+      .hero__media {
+        min-height: 100%;
+      }
+      .hero__buttons { gap: 1.25rem; }
+
+      .about__grid {
+        grid-template-columns: 55% 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .aesthetician__grid {
+        grid-template-columns: 300px 1fr;
+        gap: 3rem;
+      }
+      .aesthetician__image { max-width: 300px; }
+
+      .tab-panel.active { grid-template-columns: repeat(2, 1fr); }
+
+      .testimonials__header { margin-bottom: 2rem; }
+
+      .testimonials__cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .gallery__grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .gallery__item:first-child {
+        grid-row: span 2;
+      }
+
+      .results__grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .contact__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+      .contact__info { order: -1; }
+
+      .instagram__grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    /* ===== RESPONSIVE — DESKTOP (1200px+) ===== */
+    @media (min-width: 1200px) {
+      .nav__links { display: flex; }
+      .nav__book { display: inline-block; }
+      .nav__hamburger { display: none; }
+
+      .tab-panel.active { grid-template-columns: repeat(3, 1fr); }
+
+      .about__grid { gap: 5rem; }
+      .about__image img { min-height: 500px; }
+
+      .aesthetician__grid {
+        grid-template-columns: 350px 1fr;
+        gap: 4rem;
+      }
+      .aesthetician__image { max-width: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">MAIÈ</div>
+    <div class="preloader__bar"><div class="preloader__bar-inner"></div></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" aria-label="MAIÈ Aesthetic Salon — Home">
+        MAIÈ
+        <span>Aesthetic Salon</span>
+      </a>
+      <div class="nav__links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="nav__book" target="_blank" rel="noopener">Book Now</a>
+      <button class="nav__hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" aria-hidden="true"></div>
+  <div class="mobile-menu" role="dialog" aria-label="Mobile navigation menu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="mobile-menu__book" target="_blank" rel="noopener">Book Now</a>
+  </div>
+
+  <!-- ===== HERO — FULLSCREEN PHOTO ===== -->
+  <section class="hero" id="home">
+    <div class="hero__split">
+      <div class="hero__content">
+        <p class="hero__label">MAIÈ Aesthetic Salon</p>
+        <h1 class="hero__tagline">
+          <span class="hero__word">Relaxation</span>
+          <span class="hero__word hero__word--accent">+ Results</span>
+        </h1>
+        <p class="hero__subtitle">An intimate aesthetic salon in Johannesburg</p>
+        <div class="hero__buttons">
+          <a href="#contact" class="btn btn--primary">Send a Message</a>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="btn btn--outline" target="_blank" rel="noopener">Book Now</a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <div class="hero__bg"></div>
+      </div>
+      <div class="hero__scroll">
+        <span class="hero__scroll-text">Scroll</span>
+        <span class="hero__scroll-line"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRUST BAR ===== -->
+  <div class="trust-bar grain-overlay">
+    <div class="trust-bar__items">
+      <span class="trust-bar__item">ITEC Level 4</span>
+      <span class="trust-bar__dot"></span>
+      <span class="trust-bar__item">Isa Carstens Academy</span>
+      <span class="trust-bar__dot"></span>
+      <span class="trust-bar__item">9+ Treatments</span>
+      <span class="trust-bar__dot"></span>
+      <span class="trust-bar__item">Phyto-Ceutical</span>
+      <span class="trust-bar__dot"></span>
+      <span class="trust-bar__item">Bespoke Approach</span>
+    </div>
+  </div>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__content">FACIALS &nbsp;&middot;&nbsp; CHEMICAL PEELS &nbsp;&middot;&nbsp; MICRONEEDLING &nbsp;&middot;&nbsp; BESPOKE &nbsp;&middot;&nbsp; SCIENCE-BACKED &nbsp;&middot;&nbsp; PHYTO-CEUTICAL &nbsp;&middot;&nbsp; SKIN HEALTH &nbsp;&middot;&nbsp; FACIALS &nbsp;&middot;&nbsp; CHEMICAL PEELS &nbsp;&middot;&nbsp; MICRONEEDLING &nbsp;&middot;&nbsp; BESPOKE &nbsp;&middot;&nbsp; SCIENCE-BACKED &nbsp;&middot;&nbsp; PHYTO-CEUTICAL &nbsp;&middot;&nbsp; SKIN HEALTH &nbsp;&middot;&nbsp; </span>
+      <span class="marquee__content">FACIALS &nbsp;&middot;&nbsp; CHEMICAL PEELS &nbsp;&middot;&nbsp; MICRONEEDLING &nbsp;&middot;&nbsp; BESPOKE &nbsp;&middot;&nbsp; SCIENCE-BACKED &nbsp;&middot;&nbsp; PHYTO-CEUTICAL &nbsp;&middot;&nbsp; SKIN HEALTH &nbsp;&middot;&nbsp; FACIALS &nbsp;&middot;&nbsp; CHEMICAL PEELS &nbsp;&middot;&nbsp; MICRONEEDLING &nbsp;&middot;&nbsp; BESPOKE &nbsp;&middot;&nbsp; SCIENCE-BACKED &nbsp;&middot;&nbsp; PHYTO-CEUTICAL &nbsp;&middot;&nbsp; SKIN HEALTH &nbsp;&middot;&nbsp; </span>
+    </div>
+  </div>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__image animate">
+          <img src="assets/about.jpg" alt="MAIÈ salon interior with ambient lighting and professional skincare products" loading="lazy" width="600" height="800" data-parallax="0.12">
+        </div>
+        <div class="about__text">
+          <p class="section-label animate">Welcome to MAIÈ</p>
+          <h2 class="section-heading animate animate-delay-1">The MAIÈ Experience</h2>
+          <p class="animate animate-delay-2">MAIÈ is an intimate aesthetic salon in Johannesburg dedicated to science-backed skin health. Every treatment is bespoke — carefully tailored to your skin's unique needs and concerns. We work exclusively with phyto-ceutical products: advanced formulations that harness the power of botanical extracts combined with clinical-grade actives to deliver visible, lasting results. From your first consultation to your ongoing homecare routine, we are committed to your skin confidence.</p>
+          <div class="about__features animate animate-delay-3">
+            <div class="about__feature">
+              <span class="about__feature-icon">&#10022;</span>
+              Phyto-Ceutical Products
+            </div>
+            <div class="about__feature">
+              <span class="about__feature-icon">&#10022;</span>
+              Bespoke Treatments
+            </div>
+            <div class="about__feature">
+              <span class="about__feature-icon">&#10022;</span>
+              Science-Backed
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEET YOUR AESTHETICIAN ===== -->
+  <section class="aesthetician grain-overlay" id="aesthetician">
+    <div class="container">
+      <div class="aesthetician__grid">
+        <div class="aesthetician__image animate">
+          <img src="assets/owner.jpg" alt="Cassidy — MAIÈ aesthetic therapist" loading="lazy" width="400" height="533">
+        </div>
+        <div class="aesthetician__text">
+          <p class="section-label animate">Get to Know</p>
+          <h2 class="section-heading animate animate-delay-1">Meet Your Aesthetician</h2>
+          <p class="script-heading animate animate-delay-2" style="margin-bottom: 1.5rem;">Hello, I'm Cassidy</p>
+          <p class="animate animate-delay-3">A qualified aesthetic therapist with a deep commitment to evidence-based skin health. I hold an ITEC Level 4 qualification in Laser &amp; IPL Treatments, and studied Spa &amp; Salon Management at Isa Carstens Academy. My training at Madge Wallace covers facial therapy, dermatology, advanced aesthetic treatments, and organic, inorganic &amp; cosmetic chemistry. At MAIÈ, every treatment is crafted around you — your skin, your concerns, your goals. I believe in thorough consultations, phyto-ceutical products, and creating a space where clinical precision meets calm.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="btn btn--outline animate animate-delay-4" target="_blank" rel="noopener">Book a Consultation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services__header">
+        <p class="section-label animate">What We Offer</p>
+        <h2 class="section-heading animate animate-delay-1">Our Treatments</h2>
+      </div>
+
+      <div class="tabs animate animate-delay-2">
+        <button class="tab-btn active" data-tab="facials"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 14s1.5 2 4 2 4-2 4-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9 9h.01M15 9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Facials</button>
+        <button class="tab-btn" data-tab="peels"><svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Chemical Peels</button>
+        <button class="tab-btn" data-tab="needling"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 6l4-4 4 4M8 10h8M8 14h8M8 18l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Microneedling</button>
+      </div>
+
+      <!-- Facials -->
+      <div class="tab-panel active" id="panel-facials">
+        <div class="service-card service-card--signature animate">
+          <div class="service-card__header">
+            <h3 class="service-card__name">MAIÈ Facial</h3>
+            <span class="service-card__price">R550</span>
+          </div>
+          <p class="service-card__desc">An effective facial treatment curated to deliver results. Deep cleanse, exfoliation and custom clay mask. This treatment combines specific acids and treatment clay targeting your concerns, all while enjoying a relaxing scalp massage.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-1">
+          <div class="service-card__header">
+            <h3 class="service-card__name">MEND Facial</h3>
+            <span class="service-card__price">R450</span>
+          </div>
+          <p class="service-card__desc">A simple facial treatment intended to revive dull and dehydrated skin. Uses products formulated with a natural blend of nourishing plant extracts, oils, and enzymes that work together to restore and rejuvenate the skin.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-2">
+          <div class="service-card__header">
+            <h3 class="service-card__name">MAINTAIN Facial</h3>
+            <span class="service-card__price">R750</span>
+          </div>
+          <p class="service-card__desc">A luxury facial treatment promoting relaxation and rest. Deep gentle cleansing with hydrating products. Enjoy a scalp massage while you mask and a relaxing neck and shoulder massage to melt away tension.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Chemical Peels -->
+      <div class="tab-panel" id="panel-peels">
+        <div class="service-card animate">
+          <div class="service-card__header">
+            <h3 class="service-card__name">AHA Peel</h3>
+            <span class="service-card__price">R750</span>
+          </div>
+          <p class="service-card__desc">A light treatment enhancing your skin's radiance by stimulating cell mitosis. Formulated with Alpha Hydroxy Acids, this peel accelerates exfoliation and promotes the resurfacing of new, healthy skin cells. Suitable for all skin types.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-1">
+          <div class="service-card__header">
+            <h3 class="service-card__name">TCA Peel</h3>
+            <span class="service-card__price">R800</span>
+          </div>
+          <p class="service-card__desc">A medium strength treatment revitalising the skin. This 12% TCA chemical peel effectively refines the appearance of fine lines and wrinkles, improves acne, acne scars and evens out skin discolouration.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-2">
+          <div class="service-card__header">
+            <h3 class="service-card__name">DRM Peel</h3>
+            <span class="service-card__price">R850</span>
+          </div>
+          <p class="service-card__desc">A deeper peel formulated with Azelaic Acid and Mandelic Acid — two gentle exfoliating agents designed to target ageing and promote an even skin tone. Suitable for all skin types excluding eczema and rosacea.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Microneedling -->
+      <div class="tab-panel" id="panel-needling">
+        <div class="service-card animate">
+          <div class="service-card__header">
+            <h3 class="service-card__name">Nanoneedling</h3>
+            <span class="service-card__price">R850</span>
+          </div>
+          <p class="service-card__desc">A gentle, non-invasive treatment using ultra-fine, pyramid-shaped needles to create microscopic channels in the skin's surface, significantly boosting serum absorption and stimulating collagen production — no downtime.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-1">
+          <div class="service-card__header">
+            <h3 class="service-card__name">Standard Microneedling</h3>
+            <span class="service-card__price">R1,250</span>
+          </div>
+          <p class="service-card__desc">A minimally invasive skin rejuvenation treatment designed to stimulate the skin's natural collagen and elastin production. Reduces the appearance of fine lines, wrinkles, acne scars and hyperpigmentation.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+        <div class="service-card animate animate-delay-2">
+          <div class="service-card__header">
+            <h3 class="service-card__name">Advanced CIT</h3>
+            <span class="service-card__price">R1,550</span>
+          </div>
+          <p class="service-card__desc">Features an advanced dermal solution to address specific skin concerns. The Niacinamide B3 solution treats ageing, texture and rosacea, while the MelanoBright solution targets hyperpigmentation, chloasma and dark spots.</p>
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="service-card__book" target="_blank" rel="noopener">Book This Treatment &rarr;</a>
+        </div>
+      </div>
+
+      <div class="services__cta animate">
+        <p>Not sure which treatment is right for you?</p>
+        <div class="services__cta-buttons">
+          <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="btn btn--primary" target="_blank" rel="noopener">Book on Fresha</a>
+          <a href="#contact" class="btn btn--outline">Send a Message</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY — THE SPACE ===== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery__header">
+        <p class="section-label animate">Step Inside</p>
+        <h2 class="section-heading animate animate-delay-1">The Space</h2>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery__item animate">
+          <img src="assets/gallery-1.jpg" alt="MAIÈ salon interior" loading="lazy" data-parallax="0.08">
+        </div>
+        <div class="gallery__item animate animate-delay-1">
+          <img src="assets/gallery-2.jpg" alt="Treatment room details" loading="lazy">
+        </div>
+        <div class="gallery__item animate animate-delay-2">
+          <img src="assets/gallery-3.jpg" alt="Professional skincare products" loading="lazy">
+        </div>
+        <div class="gallery__item animate animate-delay-1">
+          <img src="assets/gallery-4.jpg" alt="Relaxing salon ambiance" loading="lazy">
+        </div>
+        <div class="gallery__item animate animate-delay-2">
+          <img src="assets/gallery-5.jpg" alt="Bespoke treatment setup" loading="lazy">
+        </div>
+        <div class="gallery__item animate animate-delay-3">
+          <img src="assets/gallery-6.jpg" alt="MAIÈ aesthetic experience" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS / STATS ===== -->
+  <section class="results grain-overlay">
+    <div class="container">
+      <div class="results__grid">
+        <div class="results__item animate">
+          <div class="results__number">500+</div>
+          <div class="results__label">Treatments Done</div>
+        </div>
+        <div class="results__item animate animate-delay-1">
+          <div class="results__number">98%</div>
+          <div class="results__label">Clients Return</div>
+        </div>
+        <div class="results__item animate animate-delay-2">
+          <div class="results__number">9+</div>
+          <div class="results__label">Bespoke Treatments</div>
+        </div>
+        <div class="results__item animate animate-delay-3">
+          <div class="results__number">5&#10022;</div>
+          <div class="results__label">Client Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS — CARDS ===== -->
+  <section class="testimonials grain-overlay" id="testimonials">
+    <div class="container">
+      <div class="testimonials__header">
+        <p class="script-heading animate">what our clients say</p>
+        <h2 class="section-heading animate animate-delay-1">Client Stories</h2>
+      </div>
+      <div class="testimonials__cards">
+        <div class="testimonial-card animate">
+          <div class="testimonial-card__quote" aria-hidden="true">&ldquo;</div>
+          <p>The most relaxing hour I've had in months. My skin has never looked better.</p>
+          <cite>Sarah M.</cite>
+        </div>
+        <div class="testimonial-card animate animate-delay-1">
+          <div class="testimonial-card__quote" aria-hidden="true">&ldquo;</div>
+          <p>Professional, warm, and incredibly knowledgeable. I've finally found my go-to salon.</p>
+          <cite>Lerato K.</cite>
+        </div>
+        <div class="testimonial-card animate animate-delay-2">
+          <div class="testimonial-card__quote" aria-hidden="true">&ldquo;</div>
+          <p>The MAIÈ Facial is worth every rand. I leave glowing every single time.</p>
+          <cite>Priya N.</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq grain-overlay" id="faq">
+    <div class="container">
+      <div class="faq__header">
+        <p class="section-label animate">Need Answers?</p>
+        <h2 class="section-heading animate animate-delay-1">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq__list">
+        <div class="faq-item animate">
+          <button class="faq-question" aria-expanded="false">
+            <span>How do I know which treatment is right for me?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">We recommend booking a consultation or sending us a message. We will assess your skin and recommend the most suitable treatment for your concerns and goals.</div>
+          </div>
+        </div>
+        <div class="faq-item animate animate-delay-1">
+          <button class="faq-question" aria-expanded="false">
+            <span>What should I do before my appointment?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">Arrive with clean skin, free of makeup. Avoid retinol products 48 hours before your appointment. If you are having a chemical peel or microneedling, avoid sun exposure for a few days prior.</div>
+          </div>
+        </div>
+        <div class="faq-item animate animate-delay-2">
+          <button class="faq-question" aria-expanded="false">
+            <span>Is there any downtime after treatments?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">Light peels have minimal downtime — you may experience mild flaking for 2–3 days. Microneedling may cause redness for 24–48 hours. We provide detailed aftercare instructions with every treatment.</div>
+          </div>
+        </div>
+        <div class="faq-item animate animate-delay-3">
+          <button class="faq-question" aria-expanded="false">
+            <span>Do you offer patch tests?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">Yes, patch tests are available and recommended for first-time clients, especially for chemical peels and microneedling treatments.</div>
+          </div>
+        </div>
+        <div class="faq-item animate">
+          <button class="faq-question" aria-expanded="false">
+            <span>When are you open?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">We are open on Saturdays from 9:00 to 16:00. For midweek availability, please get in touch as we occasionally accommodate special appointments.</div>
+          </div>
+        </div>
+        <div class="faq-item animate animate-delay-1">
+          <button class="faq-question" aria-expanded="false">
+            <span>Where are you located?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer" aria-hidden="true">
+            <div class="faq-answer__inner">We are located at 4 Okkerneut Street, Weltevredenpark, Roodepoort, Johannesburg. We are a home salon — directions will be shared upon booking confirmation.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SOCIAL / INSTAGRAM ===== -->
+  <section class="instagram" id="instagram">
+    <div class="container">
+      <div style="text-align: center;">
+        <p class="section-label animate">Follow Along</p>
+        <p class="instagram__handle animate animate-delay-1">@maiesalon</p>
+      </div>
+      <div class="instagram__grid animate animate-delay-2">
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-1.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-2.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-3.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-4.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-5.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="instagram__item">
+          <img src="assets/gallery-6.jpg" alt="MAIÈ on Instagram" loading="lazy">
+        </a>
+      </div>
+      <div class="instagram__cta" style="margin-top: 2rem; text-align: center;">
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" class="btn btn--outline animate animate-delay-3">Follow on Instagram</a>
+        <a href="https://tiktok.com/@maiesalon" target="_blank" rel="noopener" class="btn btn--outline animate animate-delay-3" style="margin-left: 1rem;">Follow on TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__header">
+        <p class="section-label animate" style="color: var(--beige); opacity: 1;">Reach Out</p>
+        <h2 class="section-heading section-heading--light animate animate-delay-1">Get in Touch</h2>
+      </div>
+      <div class="contact__grid">
+        <form class="contact__form" action="https://formsubmit.co/maie.aestheticsalon@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from MAIÈ website">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="#">
+          <div class="form-group animate">
+            <input type="text" name="name" placeholder="Your Name" required aria-label="Your name">
+          </div>
+          <div class="form-group animate animate-delay-1">
+            <input type="email" name="email" placeholder="Email Address" required aria-label="Email address">
+          </div>
+          <div class="form-group animate animate-delay-2">
+            <input type="tel" name="phone" placeholder="Phone Number" aria-label="Phone number">
+          </div>
+          <div class="form-group animate animate-delay-3">
+            <select name="service" aria-label="Service interest">
+              <option value="" disabled selected>I'm interested in...</option>
+              <option value="Facials">Facials</option>
+              <option value="Chemical Peels">Chemical Peels</option>
+              <option value="Microneedling">Microneedling</option>
+              <option value="General Enquiry">General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group animate animate-delay-4">
+            <textarea name="message" placeholder="Your Message" required aria-label="Your message"></textarea>
+          </div>
+          <div class="animate animate-delay-4">
+            <button type="submit" class="btn btn--light" style="width: 100%;">Send Message</button>
+          </div>
+        </form>
+        <div class="contact__info">
+          <h3 class="animate">Contact Details</h3>
+          <div class="contact__info-item animate animate-delay-1">
+            <span class="contact__info-icon">&#10022;</span>
+            <div>
+              <strong>Email</strong><br>
+              <a href="mailto:maie.aestheticsalon@gmail.com">maie.aestheticsalon@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact__info-item animate animate-delay-2">
+            <span class="contact__info-icon">&#10022;</span>
+            <div>
+              <strong>Phone</strong><br>
+              <a href="tel:+27718931473">071 893 1473</a>
+            </div>
+          </div>
+          <div class="contact__info-item animate animate-delay-3">
+            <span class="contact__info-icon">&#10022;</span>
+            <div>
+              <strong>Location</strong><br>
+              4 Okkerneut Street, Weltevredenpark,<br>Roodepoort, Johannesburg
+            </div>
+          </div>
+          <div class="contact__info-item animate animate-delay-4">
+            <span class="contact__info-icon">&#10022;</span>
+            <div>
+              <strong>Hours</strong><br>
+              Saturday: 9:00 – 16:00<br>
+              <span style="font-size: 0.8rem; opacity: 0.6;">Midweek by appointment</span>
+            </div>
+          </div>
+          <div class="contact__book animate animate-delay-4">
+            <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="btn btn--fresha" style="width: 100%;" target="_blank" rel="noopener">Book Directly on Fresha</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAP ===== -->
+  <div class="map">
+    <iframe
+      src="https://www.google.com/maps?q=4+Okkerneut+Street,+Weltevreden+Park,+Roodepoort,+1709,+South+Africa&output=embed"
+      width="100%"
+      height="300"
+      style="border:0; display:block; filter: grayscale(1) contrast(1.1) brightness(0.9);"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="MAIÈ Aesthetic Salon location"
+    ></iframe>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#" class="footer__logo">MAIÈ</a>
+      <div class="footer__links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer__social">
+        <a href="https://instagram.com/maiesalon" target="_blank" rel="noopener" aria-label="Follow MAIÈ on Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        </a>
+        <a href="https://tiktok.com/@maiesalon" target="_blank" rel="noopener" aria-label="Follow MAIÈ on TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        </a>
+      </div>
+      <p class="footer__info">Saturday 9:00 – 16:00 &nbsp;&middot;&nbsp; Weltevredenpark, Johannesburg</p>
+      <p class="footer__copy">&copy; 2026 MAIÈ Aesthetic Salon. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING CTA ===== -->
+  <a href="https://www.fresha.com/book-now/maie-j1dbodsk/services?lid=2805659&eid=4956873&share=true&pId=2713167" class="floating-cta" id="floatingCta" target="_blank" rel="noopener">
+    <span class="floating-cta__dot"></span>
+    Book Now
+  </a>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    (function() {
+      'use strict';
+
+      // --- Preloader ---
+      const preloader = document.getElementById('preloader');
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          preloader.classList.add('hidden');
+        }, 600);
+      });
+
+      // --- Custom Cursor ---
+      const cursor = document.getElementById('cursor');
+      if (window.matchMedia('(pointer: fine)').matches && cursor) {
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!cursor.classList.contains('visible')) cursor.classList.add('visible');
+        });
+
+        function animateCursor() {
+          cursorX += (mouseX - cursorX) * 0.15;
+          cursorY += (mouseY - cursorY) * 0.15;
+          cursor.style.left = cursorX + 'px';
+          cursor.style.top = cursorY + 'px';
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        const hoverTargets = document.querySelectorAll('a, button, .service-card, .gallery__item, .instagram__item');
+        hoverTargets.forEach(el => {
+          el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+          el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        document.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
+      }
+
+      // --- Scroll Progress Bar ---
+      const progressBar = document.getElementById('scrollProgress');
+
+      // --- Sticky Nav ---
+      const nav = document.querySelector('.nav');
+
+      // --- Floating CTA ---
+      const floatingCta = document.getElementById('floatingCta');
+      const heroSection = document.getElementById('home');
+
+      function handleScroll() {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+
+        // Progress bar
+        const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+        progressBar.style.width = scrollPercent + '%';
+
+        // Floating CTA
+        if (heroSection && floatingCta) {
+          const heroBottom = heroSection.getBoundingClientRect().bottom;
+          floatingCta.classList.toggle('visible', heroBottom < 0);
+        }
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // --- Mobile Menu ---
+      const hamburger = document.querySelector('.nav__hamburger');
+      const mobileMenu = document.querySelector('.mobile-menu');
+      const overlay = document.querySelector('.mobile-overlay');
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+
+      function toggleMenu() {
+        const isOpen = mobileMenu.classList.toggle('open');
+        overlay.classList.toggle('active', isOpen);
+        hamburger.classList.toggle('active', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen);
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      hamburger.addEventListener('click', toggleMenu);
+      overlay.addEventListener('click', toggleMenu);
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (mobileMenu.classList.contains('open')) toggleMenu();
+        });
+      });
+
+      // --- Service Tabs ---
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanels.forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('panel-' + target).classList.add('active');
+
+          const newPanel = document.getElementById('panel-' + target);
+          newPanel.querySelectorAll('.animate').forEach(el => {
+            el.classList.remove('visible');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                el.classList.add('visible');
+              });
+            });
+          });
+        });
+      });
+
+      // --- FAQ Accordion ---
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const answer = item.querySelector('.faq-answer');
+          const isOpen = item.classList.contains('open');
+
+          document.querySelectorAll('.faq-item.open').forEach(openItem => {
+            if (openItem !== item) {
+              openItem.classList.remove('open');
+              openItem.querySelector('.faq-answer').style.maxHeight = '0';
+              openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+              openItem.querySelector('.faq-answer').setAttribute('aria-hidden', 'true');
+            }
+          });
+
+          if (isOpen) {
+            item.classList.remove('open');
+            answer.style.maxHeight = '0';
+            btn.setAttribute('aria-expanded', 'false');
+            answer.setAttribute('aria-hidden', 'true');
+          } else {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+            btn.setAttribute('aria-expanded', 'true');
+            answer.setAttribute('aria-hidden', 'false');
+          }
+        });
+      });
+
+      // --- Contact Form Select Styling ---
+      const selectEl = document.querySelector('.contact__form select');
+      if (selectEl) {
+        selectEl.addEventListener('change', function() {
+          this.classList.toggle('selected', this.value !== '');
+        });
+      }
+
+      // --- Parallax ---
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      function handleParallax() {
+        parallaxEls.forEach(el => {
+          const speed = parseFloat(el.dataset.parallax) || 0.3;
+          const rect = el.getBoundingClientRect();
+          const offset = (rect.top - window.innerHeight) * speed;
+          el.style.transform = 'translateY(' + offset + 'px)';
+        });
+      }
+      window.addEventListener('scroll', handleParallax, { passive: true });
+      handleParallax();
+
+      // --- Intersection Observer Animations ---
+      const animateEls = document.querySelectorAll('.animate');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+      animateEls.forEach(el => observer.observe(el));
+
+      // --- Smooth scroll for anchor links ---
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('href');
+          if (targetId === '#') return;
+          const target = document.querySelector(targetId);
+          if (target) {
+            e.preventDefault();
+            const navHeight = nav.offsetHeight;
+            const targetPos = target.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({ top: targetPos, behavior: 'smooth' });
+          }
+        });
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
