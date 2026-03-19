@@ -27,7 +27,12 @@
       "Bash(python -c \"from PIL import Image; print\\(''PIL available''\\)\")",
       "Bash(python3 -c \"from PIL import Image; print\\(''PIL available''\\)\")",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git config:*)",
+      "Bash(git remote:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)"
     ]
   }
 }
